@@ -1,5 +1,5 @@
 {
-  "originHash" : "bf7819c08f73384d4054f723ac6bf15412d997419707c9817a81f724b940a911",
+  "originHash" : "b127b2cf5baefc30de8a79a2e3cec8226aecaf4778262142d2660fe6812aab81",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -150,8 +150,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-homomorphic-encryption",
       "state" : {
-        "branch" : "release/1.1",
-        "revision" : "a791290fea39e0e3e5bf461ac2caeeda660d4916"
+        "branch" : "release/1.2",
+        "revision" : "22d9141585a72326e7c7db80a054357f40d7e806"
       }
     },
     {

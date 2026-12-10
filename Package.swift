@@ -1,4 +1,4 @@
-// swift-tools-version: 6.1
+// swift-tools-version: 6.3
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 // Copyright 2024-2026 Apple Inc. and the Swift Homomorphic Encryption project authors
@@ -34,7 +34,10 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.2.0"),
         .package(url: "https://github.com/apple/swift-asn1.git", from: "1.0.0"),
         .package(url: "https://github.com/apple/swift-crypto.git", "3.10.0"..<"6.0.0"),
-        .package(url: "https://github.com/apple/swift-homomorphic-encryption", branch: "release/1.1"),
+        .package(
+            url: "https://github.com/apple/swift-homomorphic-encryption",
+            branch: "release/1.2",
+            traits: ["SimdNtt"]),
         .package(url: "https://github.com/apple/swift-nio.git", from: "2.105.0"),
         .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.38.1"),
         .package(url: "https://github.com/hummingbird-project/hummingbird", from: "2.0.0"),
@@ -118,6 +121,6 @@ let package = Package(
 #if canImport(Darwin)
 // Set the minimum macOS version for the package
 package.platforms = [
-    .macOS(.v15), // Constrained by swift-homomorphic-encryption
+    .macOS(.v26), // Constrained by swift-homomorphic-encryption
 ]
 #endif
