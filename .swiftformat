@@ -1,5 +1,4 @@
 --closingparen same-line
---disable swiftTestingTestCaseNames
 --exclude **/*.pb.swift
 --ifdef no-indent
 --indent 4
@@ -9,3 +8,4 @@
 --ranges no-space
 --self init-only
 --swiftversion 6.3
+--test-case-name-format standard-identifiers
