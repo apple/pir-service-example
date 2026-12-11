@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 env:
   SWIFTLINT_VERSION: 0.65.1
-  SWIFTFORMAT_VERSION: 0.63.0
+  SWIFTFORMAT_VERSION: 0.64.8
 jobs:
   soundness:
     name: soundness
@@ -31,7 +31,7 @@ jobs:
     with:
       # https://github.com/apple/swift-distributed-tracing/issues/165
       enable_windows_checks: false
-      linux_exclude_swift_versions: "[{\"swift_version\": \"5.9\"}, {\"swift_version\": \"5.10\"}, {\"swift_version\": \"6.0\"}]"
+      linux_exclude_swift_versions: "[{\"swift_version\": \"5.9\"}, {\"swift_version\": \"5.10\"}, {\"swift_version\": \"6.0\"}, {\"swift_version\": \"6.1\"}, {\"swift_version\": \"6.2\"}]"
       linux_build_command: "swift test --configuration release"
   pre-commit:
     timeout-minutes: 1

@@ -1,4 +1,4 @@
-// Copyright 2024 Apple Inc. and the Swift Homomorphic Encryption project authors
+// Copyright 2024-2026 Apple Inc. and the Swift Homomorphic Encryption project authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -52,10 +52,7 @@ public struct OsVersion: Equatable, Hashable, Sendable {
     /// - Parameter string: Semantic version string. E.g., `MAJOR.MINOR.PATCH`
     public init?(from string: String) {
         let components = string.split(separator: ".")
-        guard components.count >= 1, components.count <= 3 else {
-            return nil
-        }
-        guard let major = Int(components[0]), major >= 0 else {
+        guard components.count >= 1, components.count <= 3, let major = Int(components[0]), major >= 0 else {
             return nil
         }
         self.major = major

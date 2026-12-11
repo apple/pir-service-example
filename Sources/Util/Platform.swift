@@ -51,13 +51,9 @@ public struct Platform: Equatable, Hashable, Sendable {
 
         // swiftlint:disable:next large_tuple
         func parseOsVersion(from match: Regex<(Substring, Substring, Substring, Substring?)>.Match) -> OsVersion? {
-            guard let major = Int(match.output.1) else {
-                return nil
-            }
-            guard let minor = Int(match.output.2) else {
-                return nil
-            }
-            guard let patch = Int(match.output.3 ?? "0") else {
+            guard let major = Int(match.output.1), let minor = Int(match.output.2),
+                  let patch = Int(match.output.3 ?? "0")
+            else {
                 return nil
             }
             return OsVersion(major: major, minor: minor, patch: patch)
