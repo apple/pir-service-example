@@ -1,4 +1,4 @@
-// Copyright 2024 Apple Inc. and the Swift Homomorphic Encryption project authors
+// Copyright 2024-2026 Apple Inc. and the Swift Homomorphic Encryption project authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -192,10 +192,8 @@ private struct AlgorithmIdentifier: DERImplicitlyTaggable, Equatable {
             try coder.serialize(algorithm)
             if let parameters {
                 try coder.serialize(parameters)
-            } else {
-                if explicitlyEncodeNil {
-                    try coder.serialize(ASN1Null())
-                }
+            } else if explicitlyEncodeNil {
+                try coder.serialize(ASN1Null())
             }
         }
     }

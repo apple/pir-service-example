@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 env:
   SWIFTLINT_VERSION: 0.65.1
-  SWIFTFORMAT_VERSION: 0.63.0
+  SWIFTFORMAT_VERSION: 0.64.8
 jobs:
   soundness:
     name: soundness
