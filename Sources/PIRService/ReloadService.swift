@@ -111,7 +111,7 @@ actor ReloadService: Service {
             if versionCount == 0 {
                 // special case, remove all versions
                 try await usecaseStore.set(name: usecase.name, usecase: nil, versionCount: versionCount)
-                return
+                continue
             }
             let loaded = try loadUsecase(usecase: usecase)
             try await usecaseStore.set(name: usecase.name, usecase: loaded, versionCount: versionCount)
