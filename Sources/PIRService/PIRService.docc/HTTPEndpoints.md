@@ -89,7 +89,9 @@ Response       | `Responses`        | Serialized Protobuf message.
 > Note: Starting in iOS and macOS 27.3, `Requests` may include a fresh evaluation key directly as a fallback to a
 > previously uploaded one. The system tries to keep a set of unused evaluation keys uploaded to the server; when it
 > runs out of pre-uploaded keys, it falls back to sending an evaluation key inline with the request. When present,
-> use the inline key directly instead of looking one up by `User-Identifier`.
+> use the inline key directly instead of looking one up by `User-Identifier`. A batch may set the inline key on only
+> one of its `PIRRequest`s: the others name it in `evaluation_key_metadata`. Answer those with the inline key from the
+> same `Requests` message before looking one up by `User-Identifier`.
 
 ### Report blocked URLs for NEURLFilter
 This optional endpoint is used only by the NEURLFilter. It accepts reports of blocked URLs from the system. The
