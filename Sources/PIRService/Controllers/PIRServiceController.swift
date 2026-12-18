@@ -149,6 +149,18 @@ struct PIRServiceController {
             as: Apple_SwiftHomomorphicEncryption_Api_Pir_V1_Requests.self,
             context: context)
 
+        // A batch may carry a fresh evaluation key in only one of its requests,
+        // the other requests name it in `evaluationKeyMetadata`.
+        let inlineEvaluationKeys = requests.requests.reduce(into: [
+            Apple_SwiftHomomorphicEncryption_Api_Shared_V1_EvaluationKeyMetadata:
+                Apple_SwiftHomomorphicEncryption_Api_Shared_V1_EvaluationKey,
+        ]()) { keys, request in
+            if request.pirRequest.hasEvaluationKey {
+                let evaluationKey = request.pirRequest.evaluationKey
+                keys[evaluationKey.metadata] = evaluationKey
+            }
+        }
+
         defer {
             let duration = Date.now.timeIntervalSince(startTime)
             context.logger.info("usecase=\(requests.requests.map(\.usecase)), duration=\(duration * 1000)ms")
@@ -165,6 +177,8 @@ struct PIRServiceController {
                 var evaluationKey: Apple_SwiftHomomorphicEncryption_Api_Shared_V1_EvaluationKey?
                 if request.pirRequest.hasEvaluationKey {
                     evaluationKey = request.pirRequest.evaluationKey
+                } else if let inlineEvaluationKey = inlineEvaluationKeys[request.pirRequest.evaluationKeyMetadata] {
+                    evaluationKey = inlineEvaluationKey
                 } else {
                     let evaluationKeyConfigHash = request.pirRequest.evaluationKeyMetadata.identifier
                     let evaluationKeyStoreKey = Self.persistKey(
