@@ -18,7 +18,6 @@
 import PackageDescription
 
 let swiftSettings: [SwiftSetting] = [
-    .enableExperimentalFeature("StrictConcurrency"),
     .unsafeFlags(["-cross-module-optimization"], .when(configuration: .release)),
 ]
 
@@ -36,7 +35,7 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-crypto.git", "3.10.0"..<"6.0.0"),
         .package(
             url: "https://github.com/apple/swift-homomorphic-encryption",
-            branch: "release/1.2",
+            from: "1.2.0",
             traits: ["SimdNtt"]),
         .package(url: "https://github.com/apple/swift-nio.git", from: "2.105.0"),
         .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.38.1"),
